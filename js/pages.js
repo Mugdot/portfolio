@@ -181,32 +181,37 @@
     addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
   }
 
-  /* ---------- CONTACT: the note is sent straight to the inbox (through FormSubmit, see MD.sendMail) ---------- */
+  /* ---------- CONTACT: the note opens ready to send, in Gmail / Outlook / Yahoo on the web when the
+     visitor's own address is one of those, otherwise in their mail app (mailto) ---------- */
   if (page === "contact") {
-    const form = $("#contactForm"), err = $("#contactErr"), btn = $(".contact__send", form);
-    let busy = false;
-    form.addEventListener("submit", async e => {
+    const form = $("#contactForm"), err = $("#contactErr");
+    const to = site.email || (data.contact || {}).to;
+    const webmail = [
+      { re: /@(gmail|googlemail)\.com$/i, name: "Gmail",
+        url: (s, b) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}` },
+      { re: /@(outlook|hotmail|live|msn)\.[a-z.]+$/i, name: "Outlook",
+        url: (s, b) => `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}` },
+      { re: /@(yahoo|ymail)\.[a-z.]+$/i, name: "Yahoo Mail",
+        url: (s, b) => `https://compose.mail.yahoo.com/?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}` },
+    ];
+    form.addEventListener("submit", e => {
       e.preventDefault();
-      if (busy) return;
       const f = Object.fromEntries(new FormData(form));
-      const miss = !f.name.trim() ? "your name" : !/^\S+@\S+\.\S+$/.test(f.email.trim()) ? "an email I can reply to" : !f.message.trim() ? "a message" : "";
+      const email = f.email.trim();
+      const miss = !f.name.trim() ? "your name" : !/^\S+@\S+\.\S+$/.test(email) ? "your email" : !f.message.trim() ? "a message" : "";
       err.hidden = !miss; err.textContent = miss ? `Add ${miss} first.` : "";
-      if (miss) return;
-      busy = true; btn.disabled = true; btn.textContent = "sending...";
-      const res = await MD.sendMail({ name: f.name.trim(), email: f.email.trim(), message: f.message.trim(), honey: f._honey || "" });
-      busy = false; btn.disabled = false; btn.textContent = "send it →";
-      if (res.ok) {
-        form.classList.add("is-sent");
-        form.replaceChildren(
-          el("p", { class: "contact__head" }, el("span", { class: "pv-print", text: "NO." }), el("span", { class: "pv-pen", text: "a note for Atticus" })),
-          el("p", { class: "contact__done", text: `Thanks ${f.name.trim().split(/\s+/)[0]}, your note's been sent.` }),
-          el("p", { class: "contact__done contact__done--small", text: "I'll get back to you by email." }));
-      } else {
-        err.hidden = false;
-        err.textContent = res.needsActivation
-          ? "The form isn't switched on yet. Please try again a bit later."
-          : "That didn't send. Check your connection and try again.";
-      }
+      if (miss || !to) return;
+      const subject = `Portfolio message from ${f.name.trim()}`;
+      const body = `${f.message.trim()}
+
+${f.name.trim()}
+${email}`;
+      const wm = webmail.find(w => w.re.test(email));
+      if (wm) window.open(wm.url(subject, body), "_blank", "noopener");
+      else location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      err.hidden = false;
+      err.classList.add("is-ok");
+      err.textContent = `Your note is ready in ${wm ? wm.name : "your mail app"}. Just press send there.`;
     });
   }
 

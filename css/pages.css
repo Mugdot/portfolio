@@ -1296,8 +1296,8 @@ a.cv2__contact:hover { color: var(--accent); }
 .contact__mail { display: inline-block; margin: 0 0 28px; font: 600 clamp(22px, 2.6vw, 30px)/1.2 var(--label); color: var(--accent); text-decoration: none; word-break: break-all; }
 .contact__mail:hover { text-decoration: underline; }
 .contact__link { display: inline-block; font: 600 20px var(--label); color: var(--ink); }
-.contact__honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* spam trap, people never see it */
 .contact__send:disabled { cursor: wait; opacity: .75; }
 .contact__done { margin: 0; font: 40px/var(--R) var(--pen); color: var(--ink); rotate: -1deg; }
 .contact__done--small { font-size: 30px; color: #55534a; }
 .contact__sheet.is-sent { min-height: calc(var(--R) * 6); align-content: start; }
+.contact__err.is-ok { color: #2d5a2a; }
