@@ -7,7 +7,7 @@
   const page = document.body.dataset.page;
   const site = data.site || {};
 
-  (site.socials || []).forEach(s => $("#footLinks").prepend(el("a", { href: s.url, target: "_blank", rel: "noopener", text: `${s.label.toUpperCase()} ↗` })));
+  (site.socials || []).forEach(s => $("#footLinks").prepend(el("a", { href: s.url, target: "_blank", rel: "noopener", text: `${s.label} ↗` })));
 
   const empty = () => {
     const box = $("#empty");
@@ -55,7 +55,7 @@
     fig.style.setProperty("--vbg", item.bg || "#0d0e12");
     fig.style.setProperty("--zoom", item.zoom || 1);
     img.classList.toggle("is-pixel", !!item.pixel);
-    $("#viewerCap").textContent = [item.title, item.description].filter(Boolean).join(" — ");
+    $("#viewerCap").textContent = [item.title, item.description].filter(Boolean).join(" - ");
     viewer.hidden = false; document.body.style.overflow = "hidden";
     $("#viewerClose").focus();
   }
@@ -92,12 +92,12 @@
       },
         el("span", { class: "vsheet__tab" },
           el("span", { class: "vsheet__no", text: `No. ${n}` }),
-          el("span", { class: `vsheet__status${inProd(x) ? " is-prod" : ""}`, text: (x.status || "In production").toUpperCase() })),
+          el("span", { class: `vsheet__status${inProd(x) ? " is-prod" : ""}`, text: (x.status || "In production") })),
         el("span", { class: "vsheet__paper" },
           el("span", { class: "vsheet__title", text: x.title }),
-          el("span", { class: "vsheet__row is-faint", text: x.pdf ? "INT. RECEPTION — DAY" : "FADE IN:" }),
+          el("span", { class: "vsheet__row is-faint", text: x.pdf ? "INT. RECEPTION - DAY" : "FADE IN:" }),
           el("span", { class: "vsheet__row is-faint", text: x.pdf ? `${x.pages || ""} pages` : "logline inside" }),
-          el("span", { class: "vsheet__open", text: "OPEN ▸" }))));
+          el("span", { class: "vsheet__open", text: "Open →" }))));
     });
     if (!items.length) empty();
 
@@ -106,14 +106,14 @@
       el("div", { class: "paperview__sheet" },
         el("div", { class: "paperview__bar" },
           el("span", { class: "paperview__title" }),
-          el("a", { class: "paperview__tab", target: "_blank", rel: "noopener", text: "OPEN IN NEW TAB ↗" }),
+          el("a", { class: "paperview__tab", target: "_blank", rel: "noopener", text: "Open in new tab ↗" }),
           el("button", { class: "hud__btn paperview__close", type: "button", text: "✕ CLOSE", onclick: () => closeSheet() })),
         el("div", { class: "paperview__body" })));
     document.body.append(pv);
     let from = null;
     function openSheet(x, n, btn) {
       from = btn;
-      $(".paperview__title", pv).textContent = `No. ${n} — ${x.title}`;
+      $(".paperview__title", pv).textContent = `No. ${n} - ${x.title}`;
       const tab = $(".paperview__tab", pv), body = $(".paperview__body", pv);
       body.replaceChildren();
       if (x.pdf) {
@@ -129,10 +129,10 @@
       } else {
         tab.hidden = true;
         body.append(el("div", { class: "pvpage" },
-          el("span", { class: "vsheet__status is-prod", text: (x.status || "In production").toUpperCase() }),
+          el("span", { class: "vsheet__status is-prod", text: (x.status || "In production") }),
           el("div", { class: "pvpage__lines" },
             el("span", { class: "pvpage__title", text: x.title }),
-            el("span", { class: "pvpage__label", text: "LOGLINE" }),
+            el("span", { class: "pvpage__label", text: "Logline" }),
             el("span", { class: "pvpage__logline", text: x.logline || "Script in progress. Check back soon." }))));
       }
       pv.hidden = false; document.body.style.overflow = "hidden";
@@ -160,7 +160,7 @@
             src: x.image, alt: "", class: x.pixel ? "is-pixel" : null,
             style: `object-fit:${x.fit || "cover"};${x.bg ? `background:${x.bg};` : ""}${x.fit === "contain" ? "padding:6%;" : ""}`
           })
-        : el("div", { class: "cf__blank" }, el("span", { text: "LABEL ART" }), el("small", { text: "your image goes here" }));
+        : el("div", { class: "cf__blank" }, el("span", { text: "Label art" }), el("small", { text: "your image goes here" }));
       const cart = el("div", { class: "cart3d", tabindex: "0", role: x.image ? "button" : null, "aria-label": `${x.title || "Project"} cartridge` },
         el("div", { class: "cart3d__float" },
           el("div", { class: "cart3d__body" },
@@ -199,7 +199,7 @@
 
       $("#carts3d").append(el("article", { class: "proj", style: `--delay:${i * -1.3}s` }, cart,
         el("div", { class: "proj__info" },
-          el("span", { class: "proj__status", text: (x.status || "In development").toUpperCase() }),
+          el("span", { class: "proj__status", text: (x.status || "In development") }),
           el("h3", { class: "glitch", "data-text": x.title || "Untitled", style: `--g:${(i * 1.7) % 5}s`, text: x.title || "Untitled" }),
           x.description && el("p", { text: x.description }))));
     });
@@ -218,13 +218,13 @@
       $("#featuredMedia").append(el("video", { src: featured.file, poster: featured.thumb, controls: true, preload: "metadata", playsinline: true }));
       $("#featuredTitle").textContent = featured.title || "Untitled";
       $("#featuredDesc").textContent = featured.description || "";
-      [["TYPE", featured.category], ["YEAR", featured.year]].forEach(([k, v]) => v && $("#featuredMeta").append(el("dt", { text: k }), el("dd", { text: v })));
+      [["Type", featured.category], ["Year", featured.year]].forEach(([k, v]) => v && $("#featuredMeta").append(el("dt", { text: k }), el("dd", { text: v })));
     }
 
     const grid = $("#grid");
     const render = cat => {
       grid.replaceChildren();
-      rest.filter(v => cat === "ALL" || v.category === cat).forEach((v, i) => {
+      rest.filter(v => cat === "All" || v.category === cat).forEach((v, i) => {
         if (!v.file) return grid.append(soonCase(v, i));
         const dur = el("span", { class: "vcase__dur", hidden: true });
         const thumb = v.thumb ? el("img", { src: v.thumb, alt: "", loading: "lazy" })
@@ -235,7 +235,7 @@
           el("div", { class: "vcase__thumb" }, thumb, el("span", { class: "vcase__play", text: "PLAY ▶" }), dur),
           el("div", { class: "vcase__label" },
             el("span", { class: "hand", text: v.title || "Untitled" }),
-            el("span", { class: "mono", text: ["SP", v.year, v.category].filter(Boolean).join(" · ").toUpperCase() }))
+            el("span", { class: "mono", text: ["SP", v.year, v.category].filter(Boolean).join(" · ") }))
         ));
       });
     };
@@ -243,19 +243,19 @@
       const cv = el("canvas");
       if (!MD.reduceMotion) MD.noise(cv, { w: 96, h: 54, fps: 12 }).start();
       return el("div", { class: "vcase vcase--soon", style: `animation-delay:${i * 60}ms` },
-        el("div", { class: "vcase__thumb" }, cv, el("span", { class: "vcase__soon", text: "COMING SOON" })),
+        el("div", { class: "vcase__thumb" }, cv, el("span", { class: "vcase__soon", text: "Coming soon" })),
         el("div", { class: "vcase__label" },
           el("span", { class: "hand", text: v.title || "Untitled" }),
-          el("span", { class: "mono", text: [v.category, v.year].filter(Boolean).join(" · ").toUpperCase() || "SP" })));
+          el("span", { class: "mono", text: [v.category, v.year].filter(Boolean).join(" · ") || "SP" })));
     }
-    const cats = ["ALL", ...new Set(rest.map(v => v.category).filter(Boolean))];
+    const cats = ["All", ...new Set(rest.map(v => v.category).filter(Boolean))];
     if (cats.length > 2) {
       cats.forEach((c, i) => $("#tabs").append(el("button", {
-        class: "tab", type: "button", role: "tab", "aria-selected": String(i === 0), text: c.toUpperCase(), "data-sfx": true,
+        class: "tab", type: "button", role: "tab", "aria-selected": String(i === 0), text: c, "data-sfx": true,
         onclick: e => { $$(".tab").forEach(b => b.setAttribute("aria-selected", String(b === e.currentTarget))); render(c); }
       })));
     }
-    if (rest.length) render("ALL");
+    if (rest.length) render("All");
     if (!videos.length) empty();
   }
 
@@ -269,24 +269,24 @@
       const info = el("div", { class: "mv__info" },
         el("span", { class: "mv__n", text: String(n).padStart(2, "0") }),
         el("h3", { class: "mv__title", text: t.title || "Untitled" }),
-        sub && el("span", { class: "mv__sub", text: sub.toUpperCase() }));
+        sub && el("span", { class: "mv__sub", text: sub }));
       if (!t.video) {
         const cv = el("canvas");
         if (!MD.reduceMotion) MD.noise(cv, { w: 96, h: 54, fps: 12 }).start();
         return el("li", { class: "mv is-soon" }, el("div", { class: "mv__card" },
-          el("div", { class: "mv__thumb" }, cv, el("span", { class: "mv__soon", text: "COMING SOON" })), info));
+          el("div", { class: "mv__thumb" }, cv, el("span", { class: "mv__soon", text: "Coming soon" })), info));
       }
       const len = el("span", { class: "mv__len", hidden: true });
       const probe = el("video", { src: t.video, preload: "metadata", muted: true });
       probe.addEventListener("loadedmetadata", () => { len.textContent = fmt(probe.duration); len.hidden = false; }, { once: true });
       return el("li", { class: "mv" }, el("button", {
         class: "mv__card", type: "button", "data-sfx": true, "aria-label": `Watch ${t.title}`,
-        onclick: () => open({ file: t.video, thumb: t.thumb, title: [t.title, t.subtitle].filter(Boolean).join(" — "), description: t.description })
+        onclick: () => open({ file: t.video, thumb: t.thumb, title: [t.title, t.subtitle].filter(Boolean).join(" - "), description: t.description })
       },
         el("div", { class: "mv__thumb" },
           t.thumb ? el("img", { src: t.thumb, alt: "", loading: "lazy" }) : el("video", { src: `${t.video}#t=1`, muted: true, preload: "metadata" }),
           el("span", { class: "mv__play", text: "▶" }), len),
-        info, el("span", { class: "mv__watch", text: "▶ WATCH" })));
+        info, el("span", { class: "mv__watch", text: "▶ Watch" })));
     };
     if (!all.length) { empty(); return; }
     if (soon.length) {
@@ -300,7 +300,7 @@
     const fill = r => r.style.setProperty("--p", `${(r.value - r.min) / (r.max - r.min) * 100}%`);
 
     tracks.forEach((t, i) => {
-      const d = el("span", { class: "d", text: "—" });
+      const d = el("span", { class: "d", text: "-" });
       const probe = el("audio", { src: t.file, preload: "metadata" });
       probe.addEventListener("loadedmetadata", () => (d.textContent = fmt(probe.duration)), { once: true });
       $("#playlist").append(el("li", {}, el("button", { type: "button", "data-sfx": true, onclick: () => { load(i); play(); } },
@@ -365,7 +365,7 @@
         const h = Math.max(2, Math.round(v * cv.height / 4) * 4);
         peaks[i] = Math.max(peaks[i] - 0.6, h);
         for (let y = 0; y < h; y += 4) {
-          c.fillStyle = y > cv.height * .75 ? "#ff5a3c" : y > cv.height * .5 ? "#ffd23d" : "#5ff2d4";
+          c.fillStyle = y > cv.height * .75 ? "#ff5a3c" : y > cv.height * .5 ? "#ffd23d" : "#f2a03d";
           c.fillRect(i * bw + 1, cv.height - y - 3, bw - 2, 3);
         }
         c.fillStyle = "#b8fff0"; c.fillRect(i * bw + 1, cv.height - peaks[i] - 3, bw - 2, 1);
@@ -410,7 +410,7 @@
       host.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(at + 1); if (e.key === "ArrowLeft") go(at - 1); });
       go(0);
     }
-    deck($("#workDeck"), "WORK", xp.map((x, i) => [
+    deck($("#workDeck"), "Work", xp.map((x, i) => [
       el("span", { class: "slide__no", text: String(i + 1).padStart(2, "0") }),
       el("span", { class: "slide__period", text: x.period || "" }),
       el("h3", { class: "slide__title", text: x.role || "" }),
@@ -418,7 +418,7 @@
       x.description && el("p", { class: "slide__text", text: x.description }),
       points(x.points), linkOf(x)
     ]));
-    deck($("#eduDeck"), "EDUCATION", edu.map((e, i) => [
+    deck($("#eduDeck"), "Education", edu.map((e, i) => [
       el("span", { class: "slide__no", text: String(i + 1).padStart(2, "0") }),
       el("span", { class: "slide__period", text: e.period || "" }),
       el("h3", { class: "slide__title", text: e.school || "" }),
@@ -430,18 +430,18 @@
     const tools = site.tools || [];
     const block = (title, list) => el("section", { class: "kit" }, el("h2", { class: "kit__head", text: title }), list);
     // each section opens the same node map, in its own colours (theme-skills / theme-tools / theme-awards)
-    const awardItems = awards.map(a => { const m = a.match(/^(.*?)\s*[—-]\s*([\d/]+)\s*$/) || [null, a, ""]; return { label: m[1], tag: m[2] }; });
+    const awardItems = awards.map(a => { const m = a.match(/^(.*?)\s*[--]\s*([\d/]+)\s*$/) || [null, a, ""]; return { label: m[1], tag: m[2] }; });
     const maps = {
-      skills: { title: "SKILLS", count: `${skills.length} skills`, items: skills.map(s => ({ label: s })) },
-      tools: { title: "TOOLS", count: `${tools.length} tools`, items: tools.map(t => ({ label: t })) },
-      awards: { title: "AWARDS", count: `${awards.length} awards`, items: awardItems }
+      skills: { title: "Skills", count: `${skills.length} skills`, items: skills.map(s => ({ label: s })) },
+      tools: { title: "Tools", count: `${tools.length} tools`, items: tools.map(t => ({ label: t })) },
+      awards: { title: "Awards", count: `${awards.length} awards`, items: awardItems }
     };
     const openBtn = kind => el("button", { class: `kit__open theme-${kind}`, type: "button", "data-sfx": true, onclick: e => openNodes(e.currentTarget, kind) },
       el("span", { class: "kit__mini", "aria-hidden": "true" }, el("i"), el("i"), el("i")),
-      el("span", {}, el("b", { text: maps[kind].count }), el("small", { text: `VIEW ${maps[kind].title} NODES ▸` })));
-    if (skills.length) vault.append(block("SKILLS", openBtn("skills")));
-    if (tools.length) vault.append(block("TOOL KNOWLEDGE", openBtn("tools")));
-    if (awards.length) vault.append(block("AWARDS", openBtn("awards")));
+      el("span", {}, el("b", { text: maps[kind].count }), el("small", { text: `View ${maps[kind].title.toLowerCase()} nodes →` })));
+    if (skills.length) vault.append(block("Skills", openBtn("skills")));
+    if (tools.length) vault.append(block("Tool knowledge", openBtn("tools")));
+    if (awards.length) vault.append(block("Awards", openBtn("awards")));
 
     // --- Skill nodes: a node-editor style map, every skill wired to the centre node; float, and drag to move
     const firstName = (site.person || site.name || "").split(/\s+/)[0];
@@ -457,7 +457,7 @@
     function openNodes(btn, kind) {
       nodesFrom = btn;
       graph.className = `nodes theme-${kind}`;
-      $(".nodes__title", graph).textContent = `NODES ▸ ${maps[kind].title}`;
+      $(".nodes__title", graph).textContent = `Nodes - ${maps[kind].title}`;
       graph.hidden = false; document.body.style.overflow = "hidden";
       buildNodes(maps[kind].items);
       graph.querySelector(".hud__btn").focus();
@@ -482,7 +482,7 @@
         el("span", { class: "node__head" }, el("span", { text: num }), el("i", { class: "node__dot" })),
         el("span", { class: "node__label", text: label }),
         el("i", { class: "node__port node__port--in" }), el("i", { class: "node__port node__port--out" }));
-      const centre = mk(firstName.toUpperCase(), "00", "node--centre");
+      const centre = mk(firstName, "00", "node--centre");
       cv.append(centre);
       nodeState = [{ node: centre, x: W / 2, y: H / 2, ph: 0, centre: true }];
       // items in two columns, left and right of the centre node, evenly spaced and slightly staggered so none overlap
@@ -616,14 +616,14 @@
 
     // --- My Story tab
     $("#story").append(
-      el("p", { class: "story__kicker", text: "MY STORY" }),
+      el("p", { class: "story__kicker", text: "My story" }),
       el("h2", { text: site.person || site.name }),
       ...(data.story || []).map(p => el("p", { text: p })));
 
     // --- tabs
     const tabs = $$(".ptabs .tab");
     const navXp = $('.osdbar__nav a[href="experience.html"]');
-    const heads = { xp: ["EXPERIENCE", "Who I've worked with and what I bring to a project."], cv: ["FULL CV", "Everything on one page."], story: ["MY STORY", "Where I'm coming from."] };
+    const heads = { xp: ["Experience", "Who I've worked with and what I bring to a project."], cv: ["Full CV", "Everything on one page."], story: ["My story", "Where I'm coming from."] };
     const show = id => {
       tabs.forEach(t => t.setAttribute("aria-selected", String(t.id === `t-${id}`)));
       $$(".ppanel").forEach(p => (p.hidden = p.id !== `p-${id}`));

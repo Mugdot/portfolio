@@ -3,15 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Videos — MD Productions</title>
-  <meta name="description" content="Films and corporate work. Pick a tape.">
+  <title>Videos - MD Productions</title>
+  <meta name="description" content="Films and corporate work. Pick a case.">
   <meta name="theme-color" content="#07090f">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Archivo:wght@400;500;700&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
 </head>
 <body class="page" data-page="videos">
   <header class="osdbar">
@@ -36,19 +42,25 @@
 
   <main>
     <section class="phero wrap">
-      <p class="phero__ch">CH 01 ▸ ARCHIVE</p>
-      <h1 class="phero__title">VIDEOS</h1>
-      <p class="phero__lead">Films and corporate work. Pick a tape.</p>
+      <p class="phero__ch">Channel 01</p>
+      <h1 class="phero__title">Videos</h1>
+      <p class="phero__lead">Films and corporate work. Pick a case.</p>
     </section>
     <section class="wrap">
       <div class="featured" id="featured" hidden>
         <div class="crtframe"><div class="crtframe__screen" id="featuredMedia"></div><div class="crtframe__chin"><span>MD·VISION</span><i></i></div></div>
         <div class="featured__info">
-          <span class="label-chip">● NOW SHOWING</span>
+          <span class="label-chip">● Now showing</span>
           <h2 id="featuredTitle"></h2>
           <p id="featuredDesc"></p>
           <dl class="meta" id="featuredMeta"></dl>
         </div>
+      </div>
+      <div class="dvds" id="dvds">
+        <canvas aria-hidden="true"></canvas>
+        <p class="dvds__hint" aria-live="polite">Loading the shelf…</p>
+        <button class="hud__btn dvds__back" type="button" hidden>◀ Back to the shelf</button>
+        <div class="dvds__sr"></div>
       </div>
       <div class="tabs" id="tabs" role="tablist" aria-label="Filter videos"></div>
       <div class="vgrid" id="grid"></div>
@@ -81,5 +93,6 @@
   <script src="content.js"></script>
   <script src="js/common.js"></script>
   <script src="js/pages.js"></script>
+  <script type="module" src="js/dvd3d.js"></script>
 </body>
 </html>

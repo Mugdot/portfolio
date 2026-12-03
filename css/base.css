@@ -1,16 +1,19 @@
 /* Shared foundation for every page */
 :root {
-  --ink: #e9ecf5;
-  --ink-dim: #9aa3b8;
-  --bg: #07090f;
+  --ink: #ece8df;
+  --ink-dim: #a8a297;
+  --bg: #0b0a09;
   --vhs-blue: #1d2fd1;
   --vhs-blue-2: #3048ff;
   --osd: #f2f5ff;
   --orange: #e2672c;
   --wall: #9fb2d6;
   --green: #7dffb0;
+  --accent: #f2a03d;
+  --muted: #b5ad9e;
   --mono: "VT323", ui-monospace, "Consolas", monospace;
-  --sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --sans: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --label: "Archivo Narrow", "Arial Narrow", "Segoe UI", sans-serif;
   --hand: "Permanent Marker", "Comic Sans MS", cursive;
 }
 *, *::before, *::after { box-sizing: border-box; }

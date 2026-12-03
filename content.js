@@ -38,7 +38,7 @@ window.PORTFOLIO = {
      The footer credit shows the song that's playing. */
   soundtrack: {
     artist: "Y0USE",                     // credit for every song unless a track sets its own artist
-    volume: 0.35,                        // 0–1
+    volume: 0.35,                        // 0-1
     tracks: [
       { title: "mugdot's studio (demo)", file: "media/audio/mugdots-studio.mp3" },
       { title: "haunted arcade",          file: "media/audio/haunted-arcade.mp3" },
@@ -57,11 +57,11 @@ window.PORTFOLIO = {
   /* VIDEOS page. The first one with featured: true is shown large.
      Entries without a file show as "coming soon" tapes until you add one. */
   videos: [
-    { title: "RSM — My name is Michelle and this is me", category: "Corporate Videography", year: 2024,
+    { title: "RSM - My name is Michelle and this is me", category: "Corporate Videography", year: 2024,
       file: "media/videos/rsm-michelle.mp4", thumb: "media/thumbs/rsm-michelle.jpg" },
-    { title: "RSM — Capital allowances: Leisure and Hospitality", category: "Corporate Videography", year: 2024,
+    { title: "RSM - Capital allowances: Leisure and Hospitality", category: "Corporate Videography", year: 2024,
       file: "media/videos/rsm-capital-allowances.mp4", thumb: "media/thumbs/rsm-capital-allowances.jpg" },
-    { title: "A Deal With The Devil — Trailer", category: "Film Videography",
+    { title: "A Deal With The Devil - Trailer", category: "Film Videography",
       file: "media/videos/deal-with-the-devil-trailer.mp4", thumb: "media/thumbs/deal-with-the-devil-trailer.jpg" },
     { title: "A Deal With The Devil", category: "Film Videography",
       file: "media/videos/a-deal-with-the-devil.mp4", thumb: "media/thumbs/a-deal-with-the-devil.jpg" },
@@ -94,12 +94,12 @@ window.PORTFOLIO = {
 
   /* EXPERIENCE page ---------------------------------------------------- */
   experience: [
-    { role: "Music Video & Game Development", org: "MDSTUDIOS", period: "2025 — Present", points: [
+    { role: "Music Video & Game Development", org: "MDSTUDIOS", period: "2025 - Present", points: [
       "Directing, filming and editing music videos",
       "Developing games, including the BONEBOX demo",
       "Composing original music and sound design"
     ] },
-    { role: "Pre-Caller", org: "Community Fibre", period: "October 2025 — Present", points: [
+    { role: "Pre-Caller", org: "Community Fibre", period: "October 2025 - Present", points: [
       "Customer care",
       "Managing customers and calls to ensure operations can run smoothly the following day",
       "Clear, professional phone communication"
@@ -118,18 +118,18 @@ window.PORTFOLIO = {
   ],
 
   education: [
-    { level: "Higher Education (University)", period: "2022 — 2025", school: "University of Brighton",
+    { level: "Higher Education (University)", period: "2022 - 2025", school: "University of Brighton",
       details: ["Film and Media Production: First Class degree", "Module skills: Television production, Podcasting"] },
-    { level: "Further Education", period: "2020 — 2022", school: "Reigate College",
+    { level: "Further Education", period: "2020 - 2022", school: "Reigate College",
       details: ["Media Production: Merit", "Geography: 5", "3D Design: 4"] },
-    { level: "Secondary Education", period: "2014 — 2020", school: "Royal Russell School",
+    { level: "Secondary Education", period: "2014 - 2020", school: "Royal Russell School",
       details: ["Maths: 6", "English: 7/6", "Film: 6", "Geography: 6", "Design Technology: 6"] }
   ],
 
   awards: [
-    "Principal's Award for Film — 2022",
-    "ICT and Computing Award — 2016",
-    "Scrabble champion two years running — 2017/18"
+    "Principal's Award for Film - 2022",
+    "ICT and Computing Award - 2016",
+    "Scrabble champion two years running - 2017/18"
   ],
 
   /* MY STORY tab: one string per paragraph. Rewrite freely. */

@@ -117,7 +117,7 @@ async function start() {
     fitText(it.title || "Untitled", "700 {s}px 'Space Grotesk', sans-serif", 72, w);
     g.fillText(it.title || "Untitled", x, ty + th + 84);
     const sub = [it.subtitle, it.category].filter(Boolean).join(" · ").toUpperCase();
-    g.fillStyle = "#9fb0ff"; fitText(sub, "{s}px VT323, monospace", 54, w); g.fillText(sub, x, ty + th + 140);
+    g.fillStyle = "#c9bfae"; fitText(sub, "{s}px VT323, monospace", 54, w); g.fillText(sub, x, ty + th + 140);
   }
   function draw() {
     g.fillStyle = "#000"; g.fillRect(0, 0, SCR_W, SCR_H);
@@ -176,7 +176,7 @@ async function start() {
     zoomed = true;
     await tween(650, t => camera.position.lerpVectors(from, to, t));
     const it = items[idx];
-    if (MD.openVideo) MD.openVideo({ file: it.video, thumb: it.thumb, title: [it.title, it.subtitle].filter(Boolean).join(" — "), description: it.description });
+    if (MD.openVideo) MD.openVideo({ file: it.video, thumb: it.thumb, title: [it.title, it.subtitle].filter(Boolean).join(" - "), description: it.description });
     const lb = document.getElementById("lightbox");
     const back = async () => { await tween(600, t => camera.position.lerpVectors(to, camHome, t)); zoomed = false; busy = false; };
     if (lb && !lb.hidden) new MutationObserver((_, mo) => { if (lb.hidden) { mo.disconnect(); back(); } }).observe(lb, { attributes: true, attributeFilter: ["hidden"] });

@@ -1,4 +1,4 @@
-# MD Productions — Portfolio
+# MD Productions - Portfolio
 
 The home page is a CRT TV on the floor of a dark room under one spotlight (three.js, model in `assets/tv/`). One second after it appears, the camera moves into the screen, the TV powers on, a logo plays with a jingle, and a menu appears:
 
@@ -25,7 +25,7 @@ Plain HTML/CSS/JS with no build step, so it runs free on GitHub Pages. All sound
 3. Set `showreel.file` to the video you want on the TV when someone presses PLAY.
 
 > **File size:** GitHub refuses files over **100 MB** and works best when the repo stays under ~1 GB.
-> Export at 1080p H.264 (about 8–12 Mbps). For long films, host on YouTube/Vimeo and link them.
+> Export at 1080p H.264 (about 8-12 Mbps). For long films, host on YouTube/Vimeo and link them.
 
 ## Preview locally
 

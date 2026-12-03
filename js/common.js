@@ -65,7 +65,7 @@
       MD.$$("[data-credit]").forEach(n => {
         if (!t) { n.hidden = true; return; }
         const by = t.artist || cfg.artist;
-        n.textContent = `♪ NOW PLAYING: "${t.title || "Untitled"}"${by ? ` BY ${by}` : ""}`;
+        n.textContent = `♪ Now playing: "${t.title || "Untitled"}"${by ? ` by ${by}` : ""}`;
       });
     };
     let idx = Math.min(+sessionStorage.getItem("md-bgm-i") || 0, Math.max(0, list.length - 1));
@@ -254,7 +254,7 @@
       const sub = c.createOscillator(), sg = c.createGain();
       sub.frequency.value = 73.4; sg.gain.setValueAtTime(0.0001, t); sg.gain.exponentialRampToValueAtTime(0.22, t + 0.4); sg.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
       sub.connect(sg).connect(master); sub.start(t); sub.stop(t + 3.3);
-      // D – A – C# – F# arpeggio, then Dmaj9 chord
+      // D - A - C# - F# arpeggio, then Dmaj9 chord
       [[293.66, 0], [440, 0.16], [554.37, 0.32], [739.99, 0.48]].forEach(([f, s]) => note(f, s, 0.6, 0.06));
       [293.66, 369.99, 440, 554.37, 659.25].forEach(f => note(f, 0.78, 2.9, 0.045, "sine"));
       note(1108.73, 0.8, 1.6, 0.02, "sine");
