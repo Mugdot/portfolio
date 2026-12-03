@@ -12,12 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages.css">
-  <script type="importmap">
-    { "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    } }
-  </script>
 </head>
 <body class="page" data-page="experience">
   <header class="osdbar">
@@ -60,15 +54,7 @@
       </div>
 
       <div class="ppanel" id="p-cv" hidden>
-        <div class="cvask" id="cvAsk">
-          <span class="cvask__q">Do you like this CV?</span>
-          <button class="cvask__btn cvask__btn--yes" type="button" id="cvYes" data-sfx>YES</button>
-          <button class="cvask__btn cvask__btn--no" type="button" id="cvNo" data-sfx>NO</button>
-        </div>
-        <div class="cvstage" id="cvStage">
-          <article class="cv" id="cv"></article>
-          <div class="cvfx" id="cvFx" hidden></div>
-        </div>
+        <article class="cv" id="cv"></article>
       </div>
 
       <div class="ppanel" id="p-story" hidden>
@@ -95,6 +81,5 @@
   <script src="content.js"></script>
   <script src="js/common.js"></script>
   <script src="js/pages.js"></script>
-  <script type="module" src="js/cvfx3d.js"></script>
 </body>
 </html>
