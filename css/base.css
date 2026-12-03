@@ -1,0 +1,54 @@
+/* Shared foundation for every page */
+:root {
+  --ink: #e9ecf5;
+  --ink-dim: #9aa3b8;
+  --bg: #07090f;
+  --vhs-blue: #1d2fd1;
+  --vhs-blue-2: #3048ff;
+  --osd: #f2f5ff;
+  --orange: #e2672c;
+  --wall: #9fb2d6;
+  --green: #7dffb0;
+  --mono: "VT323", ui-monospace, "Consolas", monospace;
+  --sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --hand: "Permanent Marker", "Comic Sans MS", cursive;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--sans); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+img, video, canvas { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* film grain + vignette overlays */
+.grain {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none;
+  image-rendering: pixelated; opacity: .07; mix-blend-mode: overlay;
+}
+.vignette {
+  position: fixed; inset: 0; z-index: 89; pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%);
+}
+.scanlines {
+  position: fixed; inset: 0; z-index: 88; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
+/* small OSD-style buttons */
+.hud__btn {
+  font-family: var(--mono); font-size: 20px; letter-spacing: .06em; line-height: 1;
+  padding: 8px 12px 6px; border: 0; cursor: pointer;
+  color: var(--osd); background: rgba(10, 14, 30, .55);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+  text-shadow: 1px 0 rgba(255,60,60,.6), -1px 0 rgba(60,200,255,.6);
+  backdrop-filter: blur(4px);
+}
+.hud__btn:hover, .hud__btn:focus-visible { background: var(--osd); color: var(--vhs-blue); text-shadow: none; outline: none; }
+
+:focus-visible { outline: 2px solid var(--osd); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MD Productions</title>
+  <meta name="description" content="Film, music and video by MD Productions.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="MD Productions">
+  <meta property="og:description" content="Film, music and video.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body class="home">
+  <h1 class="sr-only">MD Productions — film, music and video</h1>
+
+  <!-- the dark room with the TV -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <p class="loader mono" id="loader" aria-live="polite">LOADING <span id="loadPct">0%</span></p>
+
+  <!-- what's on the TV once we're inside it -->
+  <div class="screen" id="screen" data-state="off">
+    <canvas class="scr scr--static" id="static"></canvas>
+
+    <div class="scr scr--blue">
+      <span class="osd osd--tl">PLAY ▶</span>
+      <span class="osd osd--tr">CH 03</span>
+      <span class="osd osd--bl" data-timecode>SP 0:00:00</span>
+      <button class="press" id="pressPlay" hidden>▶ PRESS PLAY</button>
+    </div>
+
+    <div class="scr scr--logo" aria-hidden="true">
+      <div class="logo">
+        <div class="logo__reels"><i></i><i></i></div>
+        <div class="logo__word">
+          <span class="logo__md">MD</span>
+          <span class="logo__prod">PRODUCTIONS</span>
+        </div>
+        <div class="logo__stripes"><i></i><i></i><i></i><i></i></div>
+        <span class="logo__sub">FILM · MUSIC · VIDEO</span>
+      </div>
+    </div>
+
+    <div class="scr scr--menu" id="menu">
+      <div class="menu__head"><span data-site="name">MD Productions</span><span data-timecode>SP 0:00:00</span></div>
+      <ul class="menu__list" id="menuMain" role="menu" aria-label="Main menu">
+        <li><button role="menuitem" data-action="play">PLAY <small>showreel</small></button></li>
+        <li><button role="menuitem" data-action="archive">ARCHIVE</button></li>
+      </ul>
+      <ul class="menu__list" id="menuArchive" role="menu" aria-label="Archive" hidden>
+        <li><a role="menuitem" href="videos.html" data-go>VIDEOS</a></li>
+        <li><a role="menuitem" href="music.html" data-go>MUSIC</a></li>
+        <li><a role="menuitem" href="experience.html" data-go>EXPERIENCE</a></li>
+        <li><a role="menuitem" href="games.html" data-go>GAMES</a></li>
+        <li><button role="menuitem" data-action="back">◀ BACK</button></li>
+      </ul>
+      <p class="menu__hint">↑↓ SELECT · ENTER OK</p>
+      <p class="menu__credit" data-credit></p>
+    </div>
+
+    <div class="scr scr--reel" id="reel">
+      <video id="reelVideo" playsinline preload="none"></video>
+      <div class="reel__nosignal" id="reelEmpty" hidden>
+        <span>NO SIGNAL</span>
+        <small>SHOWREEL COMING SOON</small>
+      </div>
+      <span class="osd osd--tl" id="reelOsd">PLAY ▶</span>
+      <span class="osd osd--bl" id="reelTime">0:00 / 0:00</span>
+      <div class="reel__bar"><span id="reelBar"></span></div>
+    </div>
+
+    <div class="scr scr--flash"></div>
+    <div class="screen__glass" aria-hidden="true"></div>
+  </div>
+
+  <canvas class="grain" aria-hidden="true"></canvas>
+
+  <div class="hud">
+    <button class="hud__btn" data-sound-toggle aria-pressed="true">SOUND ON</button>
+    <button class="hud__btn" id="skipBtn">SKIP ▸▸</button>
+    <button class="hud__btn" id="stopBtn" hidden>■ STOP</button>
+  </div>
+
+  <noscript><p class="noscript">Turn on JavaScript to switch on the TV. <a href="videos.html">Videos</a> · <a href="music.html">Music</a> · <a href="experience.html">Experience</a> · <a href="games.html">Games</a></p></noscript>
+
+  <script src="content.js"></script>
+  <script src="js/common.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

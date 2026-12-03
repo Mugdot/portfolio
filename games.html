@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games — MD Productions</title>
+  <meta name="description" content="Games I've made, scored or worked on.">
+  <meta name="theme-color" content="#07090f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body class="page" data-page="games">
+  <header class="osdbar">
+    <a class="osdbar__back" href="index.html#menu" data-sfx>◀ MENU</a>
+    <nav class="osdbar__nav" aria-label="Archive">
+      <a href="videos.html" data-sfx>VIDEOS</a>
+      <a href="music.html" data-sfx>MUSIC</a>
+      <a href="experience.html" data-sfx>EXPERIENCE</a>
+      <a href="experience.html#cv" data-tab="cv" data-sfx>FULL CV</a>
+      <a href="experience.html#story" data-tab="story" data-sfx>MY STORY</a>
+      <a href="games.html" aria-current="page" data-sfx>GAMES</a>
+      <a href="photoshop.html" data-sfx>PHOTOSHOP</a>
+      <a href="visual-script.html" data-sfx>VISUAL SCRIPT</a>
+      <a href="upcoming.html" data-sfx>UPCOMING</a>
+    </nav>
+    <div class="osdbar__right">
+      <span class="rec">● REC</span>
+      <span class="tc" data-timecode>SP 0:00:00</span>
+      <button class="hud__btn" data-sound-toggle aria-pressed="true">SOUND ON</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="phero wrap">
+      <p class="phero__ch">CH 04 ▸ ARCHIVE</p>
+      <h1 class="phero__title">GAMES</h1>
+      <p class="phero__lead">Games I've made, scored or worked on.</p>
+    </section>
+    <section class="wrap">
+      <div class="gb" id="gb">
+        <canvas class="gb__canvas" id="gbCanvas" aria-label="3D handheld console. Drag to turn it, click it to pick a game."></canvas>
+        <p class="gb__hint" id="gbHint">DRAG TO TURN · CLICK TO PLAY</p>
+        <p class="gb__loading" id="gbLoading">LOADING…</p>
+
+        <div class="lcd-screen" id="lcd" hidden>
+          <div class="lcd-screen__inner">
+            <div id="lcdMenu">
+              <p class="lcd-screen__head">SELECT GAME</p>
+              <ul class="lcd-screen__list" id="gameList" role="menu" aria-label="Games"></ul>
+            </div>
+            <div id="lcdGame" hidden>
+              <p class="lcd-screen__head" id="gTitle"></p>
+              <p class="lcd-screen__meta" id="gMeta"></p>
+              <p class="lcd-screen__desc" id="gDesc"></p>
+              <a class="lcd-screen__link" id="gLink" target="_blank" rel="noopener" hidden>▶ PLAY</a>
+            </div>
+            <p class="lcd-screen__foot"><span>Ⓐ SELECT</span><span>Ⓑ BACK</span></p>
+          </div>
+        </div>
+        <div class="gb__game" id="gbGame" hidden>
+          <iframe id="gbFrame" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+          <div class="gb__gamebar">
+            <button class="hud__btn" id="gameBack">◀ BACK</button>
+            <button class="hud__btn" id="gameFull">⛶ FULL SCREEN</button>
+          </div>
+        </div>
+        <button class="hud__btn gb__exit" id="gbExit" hidden>✕ POWER OFF</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pfoot">
+    <div class="wrap">
+      <span>© <span data-year></span> <span data-site="name">MD Productions</span></span>
+      <span class="pfoot__credit" data-credit></span>
+      <span class="pfoot__links" id="footLinks">
+        <a data-email href="#">EMAIL</a>
+        <a data-github href="#" target="_blank" rel="noopener">GITHUB ↗</a>
+      </span>
+    </div>
+  </footer>
+
+  <canvas class="grain" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <script src="content.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages.js"></script>
+  <script type="module" src="js/games3d.js"></script>
+</body>
+</html>

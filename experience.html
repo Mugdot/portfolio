@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experience — MD Productions</title>
+  <meta name="description" content="Who I've worked with and what I bring to a project.">
+  <meta name="theme-color" content="#07090f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body class="page" data-page="experience">
+  <header class="osdbar">
+    <a class="osdbar__back" href="index.html#menu" data-sfx>◀ MENU</a>
+    <nav class="osdbar__nav" aria-label="Archive">
+      <a href="videos.html" data-sfx>VIDEOS</a>
+      <a href="music.html" data-sfx>MUSIC</a>
+      <a href="experience.html" aria-current="page" data-sfx>EXPERIENCE</a>
+      <a href="experience.html#cv" data-tab="cv" data-sfx>FULL CV</a>
+      <a href="experience.html#story" data-tab="story" data-sfx>MY STORY</a>
+      <a href="games.html" data-sfx>GAMES</a>
+      <a href="photoshop.html" data-sfx>PHOTOSHOP</a>
+      <a href="visual-script.html" data-sfx>VISUAL SCRIPT</a>
+      <a href="upcoming.html" data-sfx>UPCOMING</a>
+    </nav>
+    <div class="osdbar__right">
+      <span class="rec">● REC</span>
+      <span class="tc" data-timecode>SP 0:00:00</span>
+      <button class="hud__btn" data-sound-toggle aria-pressed="true">SOUND ON</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="phero wrap">
+      <p class="phero__ch">CH 03 ▸ ARCHIVE</p>
+      <h1 class="phero__title">EXPERIENCE</h1>
+      <p class="phero__lead">Who I've worked with and what I bring to a project.</p>
+    </section>
+    <section class="wrap">
+      <!-- EXPERIENCE, FULL CV and MY STORY are switched from the header links -->
+      <div class="ppanel" id="p-xp">
+        <p class="xp__bio" data-site="bio"></p>
+        <div class="xp">
+          <div class="xp__decks">
+            <div class="xdeck" id="workDeck" aria-label="Work experience"></div>
+            <div class="xdeck" id="eduDeck" aria-label="Education"></div>
+          </div>
+          <aside class="vault" id="vault" aria-label="Skills and awards"></aside>
+        </div>
+      </div>
+
+      <div class="ppanel" id="p-cv" hidden>
+        <div class="cvask" id="cvAsk">
+          <span class="cvask__q">Do you like this CV?</span>
+          <button class="cvask__btn cvask__btn--yes" type="button" id="cvYes" data-sfx>YES</button>
+          <button class="cvask__btn cvask__btn--no" type="button" id="cvNo" data-sfx>NO</button>
+        </div>
+        <div class="cvstage" id="cvStage">
+          <article class="cv" id="cv"></article>
+          <div class="cvfx" id="cvFx" hidden></div>
+        </div>
+      </div>
+
+      <div class="ppanel" id="p-story" hidden>
+        <article class="story" id="story"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pfoot">
+    <div class="wrap">
+      <span>© <span data-year></span> <span data-site="name">MD Productions</span></span>
+      <span class="pfoot__credit" data-credit></span>
+      <span class="pfoot__links" id="footLinks">
+        <a data-email href="#">EMAIL</a>
+        <a data-github href="#" target="_blank" rel="noopener">GITHUB ↗</a>
+      </span>
+    </div>
+  </footer>
+
+  <canvas class="grain" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <script src="content.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages.js"></script>
+  <script type="module" src="js/cvfx3d.js"></script>
+</body>
+</html>

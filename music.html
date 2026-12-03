@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music — MD Productions</title>
+  <meta name="description" content="Scores, beats and sound design. Press play.">
+  <meta name="theme-color" content="#07090f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body class="page" data-page="music">
+  <header class="osdbar">
+    <a class="osdbar__back" href="index.html#menu" data-sfx>◀ MENU</a>
+    <nav class="osdbar__nav" aria-label="Archive">
+      <a href="videos.html" data-sfx>VIDEOS</a>
+      <a href="music.html" aria-current="page" data-sfx>MUSIC</a>
+      <a href="experience.html" data-sfx>EXPERIENCE</a>
+      <a href="experience.html#cv" data-tab="cv" data-sfx>FULL CV</a>
+      <a href="experience.html#story" data-tab="story" data-sfx>MY STORY</a>
+      <a href="games.html" data-sfx>GAMES</a>
+      <a href="photoshop.html" data-sfx>PHOTOSHOP</a>
+      <a href="visual-script.html" data-sfx>VISUAL SCRIPT</a>
+      <a href="upcoming.html" data-sfx>UPCOMING</a>
+    </nav>
+    <div class="osdbar__right">
+      <span class="rec">● REC</span>
+      <span class="tc" data-timecode>SP 0:00:00</span>
+      <button class="hud__btn" data-sound-toggle aria-pressed="true">SOUND ON</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="phero wrap">
+      <p class="phero__ch">CH 02 ▸ ARCHIVE</p>
+      <h1 class="phero__title">MUSIC</h1>
+      <p class="phero__lead">Scores, beats and sound design. Press play.</p>
+    </section>
+    <section class="wrap">
+      <div class="deck" id="deck" hidden>
+        <div>
+          <div class="cassette"><div class="cassette__label"><span class="cassette__title" id="cTitle">MD Productions</span><span class="cassette__side">A</span></div>
+            <div class="cassette__window"><i class="reel"></i><i class="reel"></i></div></div>
+        </div>
+        <div>
+          <div class="lcd">
+            <div class="lcd__row"><span id="trackNo">TRACK 01</span><span id="trackTag"></span></div>
+            <div class="lcd__title" id="trackTitle">—</div>
+            <p class="lcd__desc" id="trackDesc"></p>
+            <canvas id="vu" width="240" height="40"></canvas>
+            <div class="lcd__row"><span id="timeCur">0:00</span><span id="timeDur">0:00</span></div>
+            <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+          </div>
+          <div class="keys">
+            <button class="key" id="prevBtn" aria-label="Previous track" data-sfx>◀◀</button>
+            <button class="key key--play" id="playBtn" aria-label="Play">▶</button>
+            <button class="key" id="nextBtn" aria-label="Next track" data-sfx>▶▶</button>
+            <label class="vol">VOL <input type="range" id="vol" min="0" max="1" step="0.01" value="0.85" aria-label="Volume"></label>
+          </div>
+          <ol class="jcard" id="playlist"></ol>
+          <audio id="audioEl" preload="metadata"></audio>
+        </div>
+      </div>
+      <div class="walkman" id="walkman">
+        <div class="walkman__view"><canvas aria-label="3D Walkman music player"></canvas></div>
+        <p class="walkman__hint">Click the Walkman to switch it on</p>
+        <div class="walkman__keys" aria-label="Player buttons">
+          <button type="button" data-wm="prev" aria-label="Previous video">◀</button>
+          <button type="button" data-wm="play" aria-label="Watch this video">►II</button>
+          <button type="button" data-wm="next" aria-label="Next video">▶</button>
+        </div>
+      </div>
+      <h2 class="mvgrid__head">QUICK ACCESS</h2>
+      <ol class="mvlist mvlist--grid" id="soonList" hidden></ol>
+      <div class="nosig" id="empty" hidden><canvas></canvas><b>SIDE A — BLANK</b><span>TRACKS ARE BEING RECORDED. CHECK BACK SOON.</span></div>
+    </section>
+  </main>
+
+  <footer class="pfoot">
+    <div class="wrap">
+      <span>© <span data-year></span> <span data-site="name">MD Productions</span></span>
+      <span class="pfoot__credit" data-credit></span>
+      <span class="pfoot__links" id="footLinks">
+        <a data-email href="#">EMAIL</a>
+        <a data-github href="#" target="_blank" rel="noopener">GITHUB ↗</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+    <div class="crtframe">
+      <button class="hud__btn lightbox__close" id="lbClose" aria-label="Close">✕ CLOSE</button>
+      <div class="crtframe__screen"><video id="lbVideo" controls playsinline></video></div>
+      <div class="lightbox__info"><h3 id="lbTitle"></h3><p id="lbDesc"></p></div>
+    </div>
+  </div>
+
+  <canvas class="grain" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <script src="content.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages.js"></script>
+  <script type="module" src="js/walkman3d.js"></script>
+</body>
+</html>

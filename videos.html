@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos — MD Productions</title>
+  <meta name="description" content="Films and corporate work. Pick a tape.">
+  <meta name="theme-color" content="#07090f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page" data-page="videos">
+  <header class="osdbar">
+    <a class="osdbar__back" href="index.html#menu" data-sfx>◀ MENU</a>
+    <nav class="osdbar__nav" aria-label="Archive">
+      <a href="videos.html" aria-current="page" data-sfx>VIDEOS</a>
+      <a href="music.html" data-sfx>MUSIC</a>
+      <a href="experience.html" data-sfx>EXPERIENCE</a>
+      <a href="experience.html#cv" data-tab="cv" data-sfx>FULL CV</a>
+      <a href="experience.html#story" data-tab="story" data-sfx>MY STORY</a>
+      <a href="games.html" data-sfx>GAMES</a>
+      <a href="photoshop.html" data-sfx>PHOTOSHOP</a>
+      <a href="visual-script.html" data-sfx>VISUAL SCRIPT</a>
+      <a href="upcoming.html" data-sfx>UPCOMING</a>
+    </nav>
+    <div class="osdbar__right">
+      <span class="rec">● REC</span>
+      <span class="tc" data-timecode>SP 0:00:00</span>
+      <button class="hud__btn" data-sound-toggle aria-pressed="true">SOUND ON</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="phero wrap">
+      <p class="phero__ch">CH 01 ▸ ARCHIVE</p>
+      <h1 class="phero__title">VIDEOS</h1>
+      <p class="phero__lead">Films and corporate work. Pick a tape.</p>
+    </section>
+    <section class="wrap">
+      <div class="featured" id="featured" hidden>
+        <div class="crtframe"><div class="crtframe__screen" id="featuredMedia"></div><div class="crtframe__chin"><span>MD·VISION</span><i></i></div></div>
+        <div class="featured__info">
+          <span class="label-chip">● NOW SHOWING</span>
+          <h2 id="featuredTitle"></h2>
+          <p id="featuredDesc"></p>
+          <dl class="meta" id="featuredMeta"></dl>
+        </div>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Filter videos"></div>
+      <div class="vgrid" id="grid"></div>
+      <div class="nosig" id="empty" hidden><canvas></canvas><b>NO SIGNAL</b><span>NEW TAPES ARE BEING DUBBED. CHECK BACK SOON.</span></div>
+    </section>
+  </main>
+
+  <footer class="pfoot">
+    <div class="wrap">
+      <span>© <span data-year></span> <span data-site="name">MD Productions</span></span>
+      <span class="pfoot__credit" data-credit></span>
+      <span class="pfoot__links" id="footLinks">
+        <a data-email href="#">EMAIL</a>
+        <a data-github href="#" target="_blank" rel="noopener">GITHUB ↗</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+    <div class="crtframe">
+      <button class="hud__btn lightbox__close" id="lbClose" aria-label="Close">✕ CLOSE</button>
+      <div class="crtframe__screen"><video id="lbVideo" controls playsinline></video></div>
+      <div class="lightbox__info"><h3 id="lbTitle"></h3><p id="lbDesc"></p></div>
+    </div>
+  </div>
+  <canvas class="grain" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <script src="content.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
