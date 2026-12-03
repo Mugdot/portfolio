@@ -88,7 +88,7 @@
       // dark tab across the top (site style), then lined paper where every line of text gets its own rule
       $("#gallery").append(el("button", {
         class: `vsheet${inProd(x) ? " is-prod" : ""}`, type: "button", "data-sfx": true,
-        style: `--tilt:${tilts[i % tilts.length]}deg`, "aria-label": `Open ${x.title}`, onclick: e => openSheet(x, n, e.currentTarget)
+        style: `--tilt:${tilts[i % tilts.length]}deg`, "aria-label": `Open ${x.title}`, onclick: e => showLogline(x, n, e.currentTarget)
       },
         el("span", { class: "vsheet__tab" },
           el("span", { class: "vsheet__no", text: `No. ${n}` }),
@@ -107,13 +107,47 @@
         el("div", { class: "paperview__bar" },
           el("span", { class: "paperview__title" }),
           el("a", { class: "paperview__tab", target: "_blank", rel: "noopener", text: "Open in new tab ↗" }),
-          el("button", { class: "hud__btn paperview__close", type: "button", text: "✕ CLOSE", onclick: () => closeSheet() })),
+          el("button", { class: "hud__btn paperview__close", type: "button", text: "close x", "aria-label": "Close", onclick: () => closeSheet() })),
         el("div", { class: "paperview__body" })));
     document.body.append(pv);
     let from = null;
+    // the sheet's printed header ("NO.  Date:") with the number and name filled in by hand
+    const setTitle = (n, title) => $(".paperview__title", pv).replaceChildren(
+      el("span", { class: "pv-print", text: "NO." }), el("span", { class: "pv-pen", text: `${n} - ${title}` }));
+    const showDialog = () => {
+      if (pv.hidden) { pv.hidden = false; document.body.style.overflow = "hidden"; pv.classList.remove("is-open"); void pv.offsetWidth; pv.classList.add("is-open"); }
+      $(".paperview__close", pv).focus();
+    };
+    // a note with the logline first; "Read more" opens the script, or a coming-soon page if there isn't one yet
+    function showLogline(x, n, btn) {
+      if (btn) from = btn;
+      setTitle(n, x.title);
+      $(".paperview__tab", pv).hidden = true;
+      $(".paperview__body", pv).replaceChildren(el("div", { class: "pvpage pvpage--note" },
+        el("span", { class: `vsheet__status${inProd(x) ? " is-prod" : ""}`, text: x.status || "In production" }),
+        el("div", { class: "pvpage__lines" },
+          el("span", { class: "pvpage__title", text: x.title }),
+          el("span", { class: "pvpage__label", text: "Logline" }),
+          el("span", { class: "pvpage__logline", text: x.logline || "Logline coming soon." }),
+          el("button", { class: "pvpage__more", type: "button", "data-sfx": true, text: "Read more →",
+            onclick: () => x.pdf ? openSheet(x, n) : comingSoon(x, n) }))));
+      showDialog();
+    }
+    function comingSoon(x, n) {
+      setTitle(n, x.title);
+      $(".paperview__body", pv).replaceChildren(el("div", { class: "pvpage pvpage--note" },
+        el("span", { class: "vsheet__status is-prod", text: "Coming soon" }),
+        el("div", { class: "pvpage__lines" },
+          el("span", { class: "pvpage__title", text: x.title }),
+          el("span", { class: "pvpage__label", text: "Script" }),
+          el("span", { class: "pvpage__logline", text: "Coming soon. This script is still being written." }),
+          el("button", { class: "pvpage__more", type: "button", "data-sfx": true, text: "← Back to logline", onclick: () => showLogline(x, n) }))));
+      showDialog();
+    }
+    MD.scripts = { items, showLogline: (i, btn) => items[i] && showLogline(items[i], String(i + 1).padStart(2, "0"), btn) };
     function openSheet(x, n, btn) {
-      from = btn;
-      $(".paperview__title", pv).textContent = `No. ${n} - ${x.title}`;
+      if (btn) from = btn;
+      setTitle(n, x.title);
       const tab = $(".paperview__tab", pv), body = $(".paperview__body", pv);
       body.replaceChildren();
       if (x.pdf) {
@@ -135,18 +169,45 @@
             el("span", { class: "pvpage__label", text: "Logline" }),
             el("span", { class: "pvpage__logline", text: x.logline || "Script in progress. Check back soon." }))));
       }
-      pv.hidden = false; document.body.style.overflow = "hidden";
-      pv.classList.remove("is-open"); void pv.offsetWidth; pv.classList.add("is-open");
-      $(".paperview__close", pv).focus();
+      showDialog();
     }
     function closeSheet() {
       if (pv.hidden) return;
       pv.hidden = true; document.body.style.overflow = "";
       $(".paperview__body", pv).replaceChildren();
-      from && from.focus();
+      from && from.isConnected && from.focus();
     }
     pv.addEventListener("click", e => { if (e.target === pv) closeSheet(); });
     addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+  }
+
+  /* ---------- CONTACT: the note is sent straight to the inbox (through FormSubmit, see MD.sendMail) ---------- */
+  if (page === "contact") {
+    const form = $("#contactForm"), err = $("#contactErr"), btn = $(".contact__send", form);
+    let busy = false;
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (busy) return;
+      const f = Object.fromEntries(new FormData(form));
+      const miss = !f.name.trim() ? "your name" : !/^\S+@\S+\.\S+$/.test(f.email.trim()) ? "an email I can reply to" : !f.message.trim() ? "a message" : "";
+      err.hidden = !miss; err.textContent = miss ? `Add ${miss} first.` : "";
+      if (miss) return;
+      busy = true; btn.disabled = true; btn.textContent = "sending...";
+      const res = await MD.sendMail({ name: f.name.trim(), email: f.email.trim(), message: f.message.trim(), honey: f._honey || "" });
+      busy = false; btn.disabled = false; btn.textContent = "send it →";
+      if (res.ok) {
+        form.classList.add("is-sent");
+        form.replaceChildren(
+          el("p", { class: "contact__head" }, el("span", { class: "pv-print", text: "NO." }), el("span", { class: "pv-pen", text: "a note for Atticus" })),
+          el("p", { class: "contact__done", text: `Thanks ${f.name.trim().split(/\s+/)[0]}, your note's been sent.` }),
+          el("p", { class: "contact__done contact__done--small", text: "I'll get back to you by email." }));
+      } else {
+        err.hidden = false;
+        err.textContent = res.needsActivation
+          ? "The form isn't switched on yet. Please try again a bit later."
+          : "That didn't send. Check your connection and try again.";
+      }
+    });
   }
 
   /* ---------- UPCOMING: 3D cartridges ---------- */
@@ -519,7 +580,7 @@
       function success() {
         done = true; graph.classList.add("is-complete");
         [660, 880, 1320].forEach((f, i) => setTimeout(() => MD.sfx.blip(f), i * 90));
-        flash.animate([{ opacity: 0 }, { opacity: .85, offset: .12 }, { opacity: .25, offset: .4 }, { opacity: .6, offset: .55 }, { opacity: 0 }], { duration: MD.reduceMotion ? 1 : 1300, easing: "ease-out" });
+        flash.animate([{ opacity: 0 }, { opacity: .35, offset: .2 }, { opacity: 0 }], { duration: MD.reduceMotion ? 1 : 1100, easing: "ease-out" });
       }
       // nodes: drag the body to move it; drag the port to run a wire, and let go on the centre node to plug it in.
       // Keyboard: Enter or Space on a node plugs it in.
@@ -615,10 +676,16 @@
         main("Education & grades", timeline(edu.map(e => ({ when: e.period, title: e.school, sub: e.level, points: e.details })))))));
 
     // --- My Story tab
+    const storyPs = (data.story || []).map(p => el("p", { text: p }));
+    const sp = data.storyPhoto;
+    // the photo goes in after the first paragraph, as a print taped to the page
+    if (sp && sp.image) storyPs.splice(1, 0, el("figure", { class: "story__photo" },
+      el("img", { src: sp.image, alt: sp.alt || `${site.person || "Atticus"} filming`, loading: "lazy" }),
+      sp.caption && el("figcaption", { text: sp.caption })));
     $("#story").append(
       el("p", { class: "story__kicker", text: "My story" }),
       el("h2", { text: site.person || site.name }),
-      ...(data.story || []).map(p => el("p", { text: p })));
+      ...storyPs);
 
     // --- tabs
     const tabs = $$(".ptabs .tab");

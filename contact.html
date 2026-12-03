@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - MD Productions</title>
+  <meta name="description" content="Get in touch with Atticus Hynd.">
+  <meta name="theme-color" content="#0f0d0b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Nanum+Pen+Script&family=Permanent+Marker&family=Archivo:wght@400;500;700&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page" data-page="contact">
+  <header class="osdbar">
+    <a class="osdbar__back" href="index.html#menu" data-sfx>◀ MENU</a>
+    <nav class="osdbar__nav" aria-label="Archive">
+      <a href="videos.html" data-sfx>VIDEOS</a>
+      <a href="music.html" data-sfx>MUSIC</a>
+      <a href="experience.html" data-sfx>EXPERIENCE</a>
+      <a href="experience.html#cv" data-tab="cv" data-sfx>FULL CV</a>
+      <a href="experience.html#story" data-tab="story" data-sfx>MY STORY</a>
+      <a href="games.html" data-sfx>GAMES</a>
+      <a href="photoshop.html" data-sfx>PHOTOSHOP</a>
+      <a href="visual-script.html" data-sfx>VISUAL SCRIPT</a>
+      <a href="upcoming.html" data-sfx>UPCOMING</a>
+      <a href="contact.html" aria-current="page" data-sfx>CONTACT</a>
+    </nav>
+    <div class="osdbar__right">
+      <span class="rec">● REC</span>
+      <span class="tc" data-timecode>SP 0:00:00</span>
+      <button class="hud__btn" data-sound-toggle aria-pressed="true">SOUND ON</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="phero wrap">
+      <p class="phero__ch">Channel 08</p>
+      <h1 class="phero__title">Contact</h1>
+      <p class="phero__lead">Work, collaborations or just a question. Leave a note.</p>
+    </section>
+    <section class="wrap contact">
+      <form class="contact__sheet" id="contactForm" novalidate>
+        <p class="contact__head"><span class="pv-print">NO.</span><span class="pv-pen">a note for Atticus</span></p>
+        <label class="contact__row"><span>Your name</span><input name="name" autocomplete="name" required></label>
+        <label class="contact__row"><span>Your email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="contact__row contact__row--msg"><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+        <input class="contact__honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="contact__err" id="contactErr" role="alert" hidden></p>
+        <button class="contact__send" type="submit" data-sfx>send it →</button>
+      </form>
+      <p class="contact__else">Also on <a data-github href="#" target="_blank" rel="noopener">GitHub ↗</a></p>
+    </section>
+  </main>
+
+  <footer class="pfoot">
+    <div class="wrap">
+      <span>© <span data-year></span> <span data-site="name">MD Productions</span></span>
+      <span class="pfoot__credit" data-credit></span>
+      <span class="pfoot__links" id="footLinks">
+        <a data-email href="#">EMAIL</a>
+        <a data-github href="#" target="_blank" rel="noopener">GITHUB ↗</a>
+      </span>
+    </div>
+  </footer>
+
+
+  <canvas class="grain" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <script src="content.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

@@ -3,16 +3,18 @@
    ========================================================================== */
 body.page {
   min-height: 100vh;
+  /* a dim room rather than a black void: a warm lamp up top-left, the cool spill of a TV low on the right */
   background:
-    radial-gradient(ellipse 70% 45% at 30% -10%, rgba(242,160,61,.07), transparent 70%),
-    var(--bg);
+    radial-gradient(ellipse 65% 55% at 18% -5%, rgba(255,176,92,.16), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 95% 100%, rgba(110,140,190,.09), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 40%, #1b1713, #0f0d0b 80%) fixed;
   line-height: 1.6;
 }
-body.page::before { /* faint cinder-block wall from the room */
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .05;
+body.page::before { /* faint painted cinder-block wall from the room */
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .08;
   background:
-    repeating-linear-gradient(0deg, #b8ae9c 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(90deg, #b8ae9c 0 1px, transparent 1px 96px);
+    repeating-linear-gradient(0deg, #cbbfa9 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, #cbbfa9 0 1px, transparent 1px 96px);
 }
 a { color: var(--muted); }
 
@@ -1086,31 +1088,31 @@ a.cv2__contact:hover { color: var(--accent); }
 .nodes .node:not(.node--centre) .node__port--in { left: -7px; } .nodes .node.is-left:not(.node--centre) .node__port--in { left: auto; right: -7px; }
 .nodes .node__port--in::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; }   /* bigger grab area */
 .nodes .node:not(.is-plugged):not(.node--centre) .node__port--in { background: #1b1c1f; box-shadow: 0 0 0 2px var(--in, #4caf50); animation: portPulse 1.4s ease-in-out infinite; }
-@keyframes portPulse { 50% { box-shadow: 0 0 0 2px var(--in, #4caf50), 0 0 0 7px transparent, 0 0 12px var(--in, #4caf50); } }
+@keyframes portPulse { 50% { box-shadow: 0 0 0 2px var(--in, #4caf50), 0 0 0 5px transparent, 0 0 6px color-mix(in srgb, var(--in, #4caf50) 55%, transparent); } }
 .nodes .node.is-plugged { opacity: 1; }
 .nodes .node:not(.is-plugged):not(.node--centre) { opacity: .78; }
 .nodes .node:focus-visible { outline: 2px solid var(--accent, var(--accent)); outline-offset: 3px; }
 /* the centre shows its sockets on both sides */
 .nodes .node--centre .node__port--in, .nodes .node--centre .node__port--out { display: block; background: var(--accent, var(--accent)); }
 .nodes .node--centre .node__port--in { left: -5px; right: auto; } .nodes .node--centre .node__port--out { right: -5px; left: auto; }
-.nodes .node--centre.is-target { box-shadow: inset 0 0 0 3px #fff, 0 0 40px -2px var(--accent, var(--accent)); }
+.nodes .node--centre.is-target { box-shadow: inset 0 0 0 2px #fff, 0 0 14px -4px var(--accent); }
 .nodes.is-wiring .node--centre { animation: centreCall 1s ease-in-out infinite; }
-@keyframes centreCall { 50% { box-shadow: inset 0 0 0 2px var(--accent, var(--accent)), 0 0 46px 0 var(--accent, var(--accent)); } }
+@keyframes centreCall { 50% { box-shadow: inset 0 0 0 2px var(--accent, var(--accent)), 0 0 16px -4px var(--accent); } }
 .nodes__wires path.is-live { stroke: #fff; stroke-dasharray: 6 5; opacity: .85; }
 /* success: a flash of the theme colour through the window, and the wires light up */
 .nodes__flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle at 50% 50%, #fff 0, var(--accent, var(--accent)) 22%, transparent 72%); mix-blend-mode: screen; }
+  background: radial-gradient(circle at 50% 50%, var(--accent) 0, transparent 60%); mix-blend-mode: screen; }
 .nodes.is-complete .node { opacity: 1; }
 
 /* clean glow: a wide, soft line under each wire (no blur filters), and glow pulses that never move the node */
-.nodes__wires path.is-glow { stroke: var(--accent, var(--accent)); stroke-width: 7; opacity: 0; stroke-linecap: round; transition: opacity .5s ease; }
-.nodes.is-complete .nodes__wires path.is-glow { opacity: .22; }
+.nodes__wires path.is-glow { stroke: var(--accent, var(--accent)); stroke-width: 4; opacity: 0; stroke-linecap: round; transition: opacity .5s ease; }
+.nodes.is-complete .nodes__wires path.is-glow { opacity: .1; }
 .nodes.is-complete .nodes__wires path:not(.is-glow):not(.is-live) { stroke: var(--accent, var(--accent)); transition: stroke .5s ease; }
 .nodes .node--centre { transition: box-shadow .25s ease; }
 .nodes .node--centre.is-hit { animation: centreHit .5s ease-out; }
 @keyframes centreHit { 0% { box-shadow: inset 0 0 0 2px var(--accent); } 35% { box-shadow: inset 0 0 0 2px #fff; } 100% { box-shadow: inset 0 0 0 2px var(--accent); } }
-.nodes.is-complete .node--centre { box-shadow: inset 0 0 0 2px var(--accent), 0 0 38px 0 var(--accent); }
-.nodes .node--centre.is-target { box-shadow: inset 0 0 0 2px #fff, 0 0 36px 0 var(--accent, var(--accent)); }
+.nodes.is-complete .node--centre { box-shadow: inset 0 0 0 2px var(--accent), 0 0 14px -4px var(--accent); }
+.nodes .node--centre.is-target { box-shadow: inset 0 0 0 2px #fff, 0 0 14px -4px var(--accent); }
 
 /* ---------- Visual Script: real notebook paper ----------
    Square-cut sheets with punched holes, fainter hand-ruled lines, uneven tone and fibres, a soft
@@ -1179,3 +1181,123 @@ a.cv2__contact:hover { color: var(--accent); }
 .dvds__back { position: absolute; left: 0; top: 0; z-index: 2; }
 .dvds:not(.is-ready) canvas { opacity: 0; }
 .dvds.is-ready canvas { opacity: 1; transition: opacity .6s; }
+
+/* logline note: the "Read more" link sits on its own ruled line, like a pencilled note */
+.pvpage__more { justify-self: start; grid-row: span 1; align-self: center; margin-top: 8px; padding: 2px 0; border: 0; background: none; cursor: pointer;
+  font: 600 17px var(--label); color: #b0362c; text-decoration: underline; text-underline-offset: 4px; }
+.pvpage__more:hover, .pvpage__more:focus-visible { color: #1424a8; outline: none; }
+
+/* ---------- VISUAL SCRIPT: 3D cork board ---------- */
+.cork { position: relative; height: clamp(360px, 46vw, 620px); margin: 0 0 30px; }
+.cork canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; touch-action: pan-y; }
+.cork__hint { position: absolute; left: 0; right: 0; bottom: -8px; margin: 0; text-align: center; font: 600 15px var(--label); color: var(--muted); pointer-events: none; }
+.cork:not(.is-ready) canvas { opacity: 0; }
+.cork.is-ready canvas { opacity: 1; transition: opacity .6s; }
+
+/* ---------- Visual Script popup: a real sheet of the board's notebook paper ----------
+   Same grey paper as the papers pinned on the board, written on in pen, a rubber stamp for the
+   status and a sticky note to close it. Nothing perfectly square. */
+.paperview { --pen: "Nanum Pen Script", "Ink Free", "Segoe Print", cursive; --ink: #1f2b6e;
+  background: radial-gradient(ellipse 70% 60% at 50% 42%, rgba(46,36,26,.78), rgba(5,4,3,.94)); }
+.paperview__sheet {
+  width: min(760px, 100%); height: min(88vh, 1060px); border-radius: 1px 2px 1px 3px; rotate: -.6deg;
+  background: #dad7c6 url("../assets/paper/note-paper.webp") center top / cover;
+  box-shadow: 0 1px 1px rgba(0,0,0,.45), 0 16px 26px -10px rgba(0,0,0,.65), 0 46px 90px -30px rgba(0,0,0,.9),
+              inset 0 0 0 1px rgba(90,84,66,.18);
+}
+.paperview__bar { position: relative; z-index: 3; align-items: flex-start; gap: 16px; padding: 18px 18px 0 28px; background: none; border: 0; }
+.paperview__title { display: flex; align-items: baseline; gap: 10px; padding-top: 6px; }
+.paperview__title .pv-print { font: 12px Arial, sans-serif; letter-spacing: .04em; color: #8d8a7d; }
+.paperview__title .pv-pen { font: 26px/1 var(--pen); color: var(--ink); rotate: -1.2deg; translate: 0 2px; }
+.paperview__tab { font: 24px/1 var(--pen); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; padding-top: 8px; }
+.paperview .paperview__close {
+  font: 26px/1 var(--pen); letter-spacing: 0; text-transform: none; text-shadow: none; color: #2b2a24;
+  padding: 10px 16px 12px; border: 0; background: #e8dd8c linear-gradient(180deg, rgba(255,255,255,.18), transparent 40%, rgba(0,0,0,.05));
+  box-shadow: 0 1px 1px rgba(0,0,0,.25), 2px 4px 6px -2px rgba(0,0,0,.35); rotate: 4deg; backdrop-filter: none;
+}
+.paperview .paperview__close:hover, .paperview .paperview__close:focus-visible { background-color: #f0e59a; color: #000; rotate: 1deg; outline: none; }
+.paperview__pages { background: none; }
+
+/* the logline / coming-soon page itself: grey rules only, no holes or margin (like the board's paper) */
+.paperview .pvpage--note {
+  --R: 42px;
+  background: repeating-linear-gradient(180deg, transparent 0 calc(var(--R) - 1.5px), rgba(118,114,96,.42) calc(var(--R) - 1.5px) var(--R)) 0 6px !important;
+}
+.paperview .pvpage--note::after { display: none; }
+.paperview .pvpage--note::before { opacity: .32; right: -40px; bottom: -50px; rotate: 18deg; }
+.paperview .pvpage--note .pvpage__lines { padding: calc(var(--R) * 1) 36px 0 52px; }
+.paperview .pvpage--note .pvpage__title { font: 46px/var(--R) var(--pen); text-transform: none; color: var(--ink); rotate: -.8deg; translate: 0 6px; }
+.paperview .pvpage--note .pvpage__label { font: 26px/var(--R) var(--pen); letter-spacing: 0; color: #7b786d; translate: 0 6px; }
+.paperview .pvpage--note .pvpage__logline { font: 34px/var(--R) var(--pen); color: var(--ink); rotate: -.4deg; translate: 0 7px; }
+.paperview .pvpage--note .pvpage__more {
+  font: 30px/1 var(--pen); color: #b3261e; text-decoration: none; margin-top: 4px; padding: 0 2px 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C40 3 70 8 110 5 S170 3 198 6' fill='none' stroke='%23b3261e' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 100% 9px no-repeat;
+}
+.paperview .pvpage--note .pvpage__more:hover, .paperview .pvpage--note .pvpage__more:focus-visible { color: #7d140f; outline: none; }
+/* status as a rubber stamp: uneven red ink, slightly crooked */
+.paperview .pvpage--note > .vsheet__status {
+  left: auto; right: 40px; top: 18px; padding: 5px 12px 3px; border: 2.5px solid currentColor; border-radius: 4px;
+  background: none; color: #b8352b; font: 700 17px "Courier Prime", "Courier New", monospace; letter-spacing: .14em; text-transform: uppercase;
+  rotate: -6deg; opacity: .8; mix-blend-mode: multiply;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E") 0 0 / 160px 60px;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E") 0 0 / 160px 60px;
+}
+
+/* ---------- MY STORY: a print taped into the page ---------- */
+.story__photo {
+  position: relative; margin: 6px 0 34px; padding: 12px 12px 40px; background: #eeeae0; rotate: -1.4deg;
+  box-shadow: 0 1px 1px rgba(0,0,0,.4), 0 18px 34px -14px rgba(0,0,0,.8);
+}
+.story__photo::before { /* a strip of masking tape holding it on */
+  content: ""; position: absolute; left: 50%; top: -14px; width: 120px; height: 30px; translate: -50% 0; rotate: 3deg;
+  background: rgba(226,214,180,.82); box-shadow: 0 1px 2px rgba(0,0,0,.2);
+  clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%);
+}
+.story__photo img { width: 100%; filter: saturate(.92) contrast(1.03); }
+.story__photo figcaption { position: absolute; left: 16px; bottom: 6px; font: 28px/1 "Nanum Pen Script", "Ink Free", cursive; color: #2a2f5a; rotate: -1deg; }
+@media (min-width: 900px) {
+  .story__photo { float: right; width: 52%; margin: 4px -14% 20px 32px; rotate: 2deg; }
+}
+
+/* ---------- CONTACT: a note on the same grey notebook paper as the board ---------- */
+.contact { display: grid; justify-items: start; gap: 26px; max-width: 680px; padding-bottom: 60px; }
+.contact__sheet {
+  --R: 44px; --ink: #1f2b6e; --pen: "Nanum Pen Script", "Ink Free", "Segoe Print", cursive;
+  position: relative; display: grid; padding: 22px 34px 26px 40px; rotate: -.7deg; color: var(--ink);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--R) - 1.5px), rgba(118,114,96,.42) calc(var(--R) - 1.5px) var(--R)) 0 18px,
+    #dad7c6 url("../assets/paper/note-paper.webp") center / cover;
+  box-shadow: 0 1px 1px rgba(0,0,0,.45), 0 16px 26px -10px rgba(0,0,0,.65), 0 46px 90px -30px rgba(0,0,0,.9);
+}
+.contact__head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; height: var(--R); }
+.contact__head .pv-print { font: 12px Arial, sans-serif; letter-spacing: .04em; color: #8d8a7d; }
+.contact__head .pv-pen { font: 30px/1 var(--pen); rotate: -1deg; }
+.contact__row { display: grid; grid-template-columns: 130px 1fr; align-items: end; min-height: var(--R); }
+.contact__row span { font: 26px/var(--R) var(--pen); color: #77746a; }
+.contact__row input, .contact__row textarea {
+  width: 100%; border: 0; outline: none; background: transparent; color: var(--ink);
+  font: 32px/var(--R) var(--pen); padding: 0 4px; resize: vertical;
+}
+.contact__row--msg { grid-template-columns: 1fr; align-items: start; }
+.contact__row--msg textarea { min-height: calc(var(--R) * 4); background: none; }
+.contact__row input:focus, .contact__row textarea:focus { background: rgba(255,255,255,.18); }
+.contact__err { margin: 6px 0 0; font: 26px/1.2 var(--pen); color: #b3261e; }
+.contact__send {
+  justify-self: start; margin-top: 14px; padding: 10px 20px 12px; border: 0; cursor: pointer; rotate: 2deg;
+  font: 30px/1 var(--pen); color: #2b2a24; background: #e8dd8c linear-gradient(180deg, rgba(255,255,255,.18), transparent 40%, rgba(0,0,0,.05));
+  box-shadow: 0 1px 1px rgba(0,0,0,.25), 2px 4px 6px -2px rgba(0,0,0,.35);
+}
+.contact__send:hover, .contact__send:focus-visible { background-color: #f0e59a; rotate: 0deg; outline: none; }
+.contact__small { margin: 12px 0 0; font: 13px Arial, sans-serif; color: #77746a; }
+.contact__sheet { width: 100%; }
+.contact__else { margin: 0 0 0 6px; font: 600 15px var(--label); color: var(--muted); }
+.contact__else a { color: var(--ink); }
+.contact__label { margin: 0 0 6px; font: 600 15px var(--label); color: var(--muted); }
+.contact__mail { display: inline-block; margin: 0 0 28px; font: 600 clamp(22px, 2.6vw, 30px)/1.2 var(--label); color: var(--accent); text-decoration: none; word-break: break-all; }
+.contact__mail:hover { text-decoration: underline; }
+.contact__link { display: inline-block; font: 600 20px var(--label); color: var(--ink); }
+.contact__honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* spam trap, people never see it */
+.contact__send:disabled { cursor: wait; opacity: .75; }
+.contact__done { margin: 0; font: 40px/var(--R) var(--pen); color: var(--ink); rotate: -1deg; }
+.contact__done--small { font-size: 30px; color: #55534a; }
+.contact__sheet.is-sent { min-height: calc(var(--R) * 6); align-content: start; }

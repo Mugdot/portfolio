@@ -13,7 +13,7 @@ window.PORTFOLIO = {
     person: "Atticus Hynd",
     tagline: "Film, music and video.",
     bio: "A dedicated film graduate (First Class, Film and Media Production) with a passion for film, television and games, with over 6 years of education in film, 2 years of hands-on camera experience and 5 years of video editing.",
-    email: "AtticusHynd@me.com",
+    email: "atticushynd@me.com",
     phone: "",                           // left off the public site on purpose; add it if you want it shown
     github: "https://github.com/Mugdot",
     socials: [
@@ -29,7 +29,7 @@ window.PORTFOLIO = {
   /* Messages from the "Do you like this CV? → YES" envelope are emailed here through FormSubmit.
      The very first message triggers a one-time activation email from FormSubmit: open it and click the link. */
   contact: {
-    to: "AtticusHynd@me.com",
+    to: "atticushynd@me.com",
     subject: "New message from your portfolio"
   },
 
@@ -139,6 +139,8 @@ window.PORTFOLIO = {
     "I'm a big fan of horror and comedy films as well as game based tv/film. I am using that passion to develop my own online games, scripts and music.",
     "I want to keep developing my editing skills and build a better knowledge of the film and television industry."
   ],
+  // a photo shown in My Story, after the first paragraph
+  storyPhoto: { image: "media/photos/behind-the-camera.jpg", caption: "behind the camera" },
 
   /* PHOTOSHOP page: put images in media/thumbs/ (jpg/png). Click one to see it large. */
   photoshop: [
@@ -156,10 +158,9 @@ window.PORTFOLIO = {
      status: the tag at the top of the sheet   pdf + pages: the script, shown page by page
      logline: shown when a sheet without a script is opened */
   visualScript: [
-    { title: "A Deal With The Devil", status: "Short film", pdf: "media/scripts/a-deal-with-the-devil.pdf", pages: 10 },  // pages: images in media/scripts/a-deal-with-the-devil/
+    { title: "A Deal With The Devil", status: "Short film", logline: "The hotel is not what it seems.", pdf: "media/scripts/a-deal-with-the-devil.pdf", pages: 10 },  // pages: images in media/scripts/a-deal-with-the-devil/
     { title: "Duplicity", status: "In production", logline: "What would happen if you could make everyone see you as perfect, apart from yourself..." },
     { title: "3y344n3y3", status: "In production", logline: "What happens when biotech becomes spyware?" },
-    { title: "Polished", status: "In production", logline: "Revenge is bitter for a loved one." },
   ],
 
   /* UPCOMING page: each project is a 3D cartridge.

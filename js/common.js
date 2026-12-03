@@ -29,18 +29,21 @@
 
   /* Send a message to your inbox through FormSubmit (formsubmit.co), since a static site can't send email itself.
      The first message sent triggers a one-time activation email to that address; click the link in it once. */
-  MD.sendMail = async ({ name = "", email = "", message = "" }) => {
+  // resolves to { ok, needsActivation }
+  MD.sendMail = async ({ name = "", email = "", message = "", honey = "" }) => {
     const c = MD.data.contact || {}, to = c.to || (MD.data.site || {}).email;
-    if (!to) return false;
+    if (!to) return { ok: false };
     try {
       const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, message, _replyto: email, _subject: c.subject || `Portfolio message from ${name}`, _template: "table", _captcha: "false" })
+        body: JSON.stringify({ name, email, message, _replyto: email, _subject: c.subject || `Portfolio message from ${name}`,
+          _template: "table", _captcha: "false", _honey: honey })
       });
       const j = await r.json().catch(() => ({}));
-      return r.ok && (j.success === true || j.success === "true");
-    } catch { return false; }
+      const ok = r.ok && (j.success === true || j.success === "true");
+      return { ok, needsActivation: !ok && /activat/i.test(j.message || "") };
+    } catch { return { ok: false }; }
   };
   /* ---------- Site text ---------- */
   MD.fillSite = () => {
@@ -90,6 +93,7 @@
       cancelAnimationFrame(raf);
       const from = a.volume, t0 = performance.now();
       const step = now => {
+        if (to > 0 && !audible()) { a.volume = 0; a.pause(); return res(); }   // a video started mid-fade
         const k = Math.min(1, (now - t0) / ms);
         a.volume = Math.min(1, Math.max(0, from + (to - from) * k));
         if (k < 1) raf = requestAnimationFrame(step); else res();
@@ -104,6 +108,7 @@
           const t = +sessionStorage.getItem("md-bgm-t") || 0;
           if (t && !a.currentTime) a.currentTime = t;
           try { await a.play(); } catch { return arm(); }
+          if (!audible()) { a.pause(); return; }   // a video started while the music was starting
         }
         await fade(TARGET, ms);
       } else if (!a.paused) {
@@ -120,7 +125,7 @@
       addEventListener("keydown", go, true);
     }
 
-    document.addEventListener("play", async e => {
+    const onPlay = async e => {
       const m = e.target;
       if (m === a || !(m instanceof HTMLMediaElement) || m._bgmHold) return;
       others.add(m);
@@ -133,7 +138,9 @@
         m._bgmHold = false;
         m.play().catch(() => {});
       } else if (!a.paused) { a.pause(); }
-    }, true);
+    };
+    document.addEventListener("play", onPlay, true);
+    document.addEventListener("playing", e => { if (!others.has(e.target)) onPlay(e); }, true);
     const done = e => {
       const m = e.target;
       if (m === a || !(m instanceof HTMLMediaElement) || m._bgmHold) return;

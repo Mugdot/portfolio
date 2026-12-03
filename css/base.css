@@ -31,7 +31,7 @@ button { font: inherit; color: inherit; }
 }
 .vignette {
   position: fixed; inset: 0; z-index: 89; pointer-events: none;
-  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%);
+  background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 60%, rgba(0,0,0,.4) 100%);
 }
 .scanlines {
   position: fixed; inset: 0; z-index: 88; pointer-events: none;
