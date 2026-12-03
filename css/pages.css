@@ -1301,3 +1301,8 @@ a.cv2__contact:hover { color: var(--accent); }
 .contact__done--small { font-size: 30px; color: #55534a; }
 .contact__sheet.is-sent { min-height: calc(var(--R) * 6); align-content: start; }
 .contact__err.is-ok { color: #2d5a2a; }
+.contact__pick { display: flex; flex-wrap: wrap; gap: 10px 12px; margin: 8px 0 4px; }
+.contact__opt { padding: 6px 14px 8px; border: 0; cursor: pointer; font: 26px/1 var(--pen); color: #2b2a24;
+  background: #e8dd8c; box-shadow: 0 1px 1px rgba(0,0,0,.25), 1px 3px 5px -2px rgba(0,0,0,.35); }
+.contact__opt:nth-child(odd) { rotate: -2deg; } .contact__opt:nth-child(even) { rotate: 1.5deg; background: #f2c9a8; }
+.contact__opt:hover, .contact__opt:focus-visible { rotate: 0deg; filter: brightness(1.05); outline: none; }

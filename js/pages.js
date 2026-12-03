@@ -194,6 +194,8 @@
       { re: /@(yahoo|ymail)\.[a-z.]+$/i, name: "Yahoo Mail",
         url: (s, b) => `https://compose.mail.yahoo.com/?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}` },
     ];
+    // a new tab if the browser allows it, otherwise this tab (some browsers block new windows silently)
+    const go = url => { const w = window.open(url, "_blank"); if (w) w.opener = null; else location.href = url; };
     form.addEventListener("submit", e => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form));
@@ -207,11 +209,28 @@
 ${f.name.trim()}
 ${email}`;
       const wm = webmail.find(w => w.re.test(email));
-      if (wm) window.open(wm.url(subject, body), "_blank", "noopener");
-      else location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      err.hidden = false;
-      err.classList.add("is-ok");
-      err.textContent = `Your note is ready in ${wm ? wm.name : "your mail app"}. Just press send there.`;
+      $(".contact__pick", form)?.remove();
+      err.hidden = false; err.classList.add("is-ok");
+      if (wm) {
+        go(wm.url(subject, body));
+        err.textContent = `Your note is ready in ${wm.name}. Just press send there.`;
+        return;
+      }
+      // any other address: don't guess (a missing mail app makes Windows go "looking for an app"); let them pick
+      err.textContent = "Where do you want to send it from?";
+      const pick = (label, fn) => el("button", { type: "button", class: "contact__opt", text: label, "data-sfx": true, onclick: fn });
+      err.after(el("div", { class: "contact__pick" },
+        pick("Gmail", () => go(webmail[0].url(subject, body))),
+        pick("Outlook", () => go(webmail[1].url(subject, body))),
+        pick("Mail app", () => { location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }),
+        pick("Copy note", async e => {
+          const b = e.currentTarget;
+          try { await navigator.clipboard.writeText(`To: ${to}
+Subject: ${subject}
+
+${body}`); b.textContent = "Copied!"; }
+          catch { b.textContent = to; }
+        })));
     });
   }
 
